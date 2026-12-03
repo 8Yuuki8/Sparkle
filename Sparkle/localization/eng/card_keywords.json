@@ -1,0 +1,12 @@
+{
+  "SPARKLE-MASK.title": "Mask",
+  "SPARKLE-MASK.description": "Your active Role's level. Fool's Mask gains 1 [gold]Lv[/gold] per affected Kick or Defend played while unmasked, up to [gold]Lv[/gold] 3. While Masked, playing Fool's Mask clears all stacks without changing [gold]Lv[/gold]. Hanabi gains 2 [gold]Lv[/gold] after each other card play that deals HP damage with Pop; replays count separately. If no such play resolves during your turn, lose 1 [gold]Lv[/gold].",
+  "SPARKLE-TRICK.title": "Trick",
+  "SPARKLE-TRICK.description": "Ignores Vulnerable. Weak on you or your target increases this card's damage; if both are Weak, stack additively.",
+  "SPARKLE-LAUGH.title": "Laugh",
+  "SPARKLE-LAUGH.description": "Role level flat stat bonus.\n[gold]Lv[/gold] 0-1, Laugh = [pink]2[/pink].\n[gold]Lv[/gold] 2+, Laugh = [pink]4[/pink].",
+  "SPARKLE-POP.title": "Pop",
+  "SPARKLE-POP.description": "Hit a random target X times. Every odd hit in ignores [gold]Block[/gold].",
+  "SPARKLE-ETERNALACTOR.title": "Eternal Actor",
+  "SPARKLE-ETERNALACTOR.description": "[gold]Innate[/gold] and stays in your hand even after being played. \nYou can have only one Role in your deck. \nPlaying a Role does not trigger effects that count cards played."
+}

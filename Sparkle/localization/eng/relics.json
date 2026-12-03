@@ -1,0 +1,9 @@
+{
+  "SPARKLE-EVERVEIL.title": "Everveil",
+  "SPARKLE-EVERVEIL.description": "After you play a Kick or Defend, it gains Exhaust when it enters your discard pile this combat.",
+  "SPARKLE-EVERVEIL.act_1_title": "Act 1",
+  "SPARKLE-EVERVEIL.act_1_toolkit": "Immediately gain 1 Spark Potion and 1 Smoke Potion. After your 1st combat and every other combat after that, the rewards include one of them at random.",
+  "SPARKLE-EVERVEIL.act_2_title": "Act 2+",
+  "SPARKLE-EVERVEIL.act_2_toolkit": "Draw an extra card on your first turn each combat.",
+  "SPARKLE-EVERVEIL.flavor": "A mask is only the beginning of the performance."
+}

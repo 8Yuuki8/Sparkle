@@ -1,0 +1,20 @@
+﻿{
+  "SPARKLE-TAVERN_EVENT.title": "The Tavern",
+  "SPARKLE-TAVERN_EVENT.pages.INITIAL.description": "A loud, warm tavern, its walls hung with costumes and old playbills. Someone in the back says your part can be sharpened, or swapped for another.",
+
+  "SPARKLE-TAVERN_EVENT.pages.INITIAL.options.UPGRADE.title": "Upgrade",
+  "SPARKLE-TAVERN_EVENT.pages.INITIAL.options.UPGRADE.description": "Apply your Role card's enchantment.",
+  "SPARKLE-TAVERN_EVENT.pages.INITIAL.options.UPGRADE_LOCKED.title": "Upgrade",
+  "SPARKLE-TAVERN_EVENT.pages.INITIAL.options.UPGRADE_LOCKED.description": "Your Role card already has its enchantment.",
+  "SPARKLE-TAVERN_EVENT.pages.INITIAL.options.MORPH.title": "Morph",
+  "SPARKLE-TAVERN_EVENT.pages.INITIAL.options.MORPH.description": "Turn your Role card into a random other Role card. It loses its enchantment.",
+  "SPARKLE-TAVERN_EVENT.pages.INITIAL.options.SKIP.title": "Skip",
+  "SPARKLE-TAVERN_EVENT.pages.INITIAL.options.SKIP.description": "Keep your Role card as it is.",
+  "SPARKLE-TAVERN_EVENT.pages.INITIAL.options.LEAVE.title": "Leave",
+  "SPARKLE-TAVERN_EVENT.pages.INITIAL.options.LEAVE.description": "There is nothing more for you here.",
+
+  "SPARKLE-TAVERN_EVENT.pages.UPGRADE.description": "You rehearse the part until it fits like a second skin. Your Role card is stronger.",
+  "SPARKLE-TAVERN_EVENT.pages.MORPH.description": "You trade your mask for a new one, and the part changes with it.",
+  "SPARKLE-TAVERN_EVENT.pages.SKIP.description": "You raise a mug to the role you already have and head back out.",
+  "SPARKLE-TAVERN_EVENT.pages.LEAVE.description": "You find a corner seat, listen to the noise for a while, and move on."
+}

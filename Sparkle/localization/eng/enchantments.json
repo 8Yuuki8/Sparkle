@@ -1,0 +1,14 @@
+﻿{
+  "SPARKLE-FOOLS_PARADE.title": "Fool's Parade",
+  "SPARKLE-FOOLS_PARADE.description": "Role Lv resets to 1 instead of 0 when [gold]Masked[/gold] ends.",
+  "SPARKLE-FOOLS_PARADE.extraCardText": "Lv resets to 1 instead of 0.",
+  "SPARKLE-BALOON_PARTY.title": "Balloon Party",
+  "SPARKLE-BALOON_PARTY.description": "Starts each combat at Role Lv 3 instead of 0.",
+  "SPARKLE-BALOON_PARTY.extraCardText": "Starts each combat at Lv 3.",
+  "SPARKLE-SPARXICLE.title": "Sparxicle",
+  "SPARKLE-SPARXICLE.description": "Role Lv no longer falls at the end of your turn.",
+  "SPARKLE-SPARXICLE.extraCardText": "Lv no longer falls.",
+  "SPARKLE-MAESTRO_ENCHANTMENT.title": "Maestro Enchantment (name TBD)",
+  "SPARKLE-MAESTRO_ENCHANTMENT.description": "Maestro recalls 2 cards instead of 1.",
+  "SPARKLE-MAESTRO_ENCHANTMENT.extraCardText": "Recalls 2 cards instead of 1."
+}
