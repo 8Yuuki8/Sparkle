@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+﻿using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -23,9 +23,12 @@ public class ConfettiBurst() : SparkleCard(1,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        ArgumentNullException.ThrowIfNull(play.Target);
-        await CommonActions.CardAttack(this, play).Execute(choiceContext);
-
+        // An AllEnemies card is played without a target (CardModel.IsValidTarget only accepts null for it), so
+        // play.Target is always null here. Attack every enemy directly instead of null-checking a target.
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+            .FromCard(this, play)
+            .TargetingAllOpponents(CombatState!)
+            .Execute(choiceContext);
     }
 
     protected override void OnUpgrade()

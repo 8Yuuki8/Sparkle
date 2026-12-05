@@ -30,27 +30,26 @@ public class SleightOfHand() : SparkleCard(1,
         HoverTipFactory.FromKeyword(SparkleKeywords.Trick)
     ];
 
+    // Only Attacks that do not already have Trick can be chosen.
+    private static bool IsValidChoice(CardModel card)
+        => card.Type == CardType.Attack && !card.Keywords.Contains(SparkleKeywords.Trick);
+
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        var nonTrickCards = PileType.Hand.GetPile(Owner).Cards
-            .Where(c => !c.Keywords.Contains(SparkleKeywords.Trick) && c.Type == CardType.Attack);
-        
-        if (!nonTrickCards.Any())
+        if (!PileType.Hand.GetPile(Owner).Cards.Any(IsValidChoice))
             return;
 
         var prefs = new CardSelectorPrefs(SelectionScreenPrompt, DynamicVars.Cards.IntValue);
-        
-        var selectableCards = await CardSelectCmd.FromHand(choiceContext, Owner, prefs, card =>
-                !card.Keywords.Contains(SparkleKeywords.Trick)
-                && card.Type == CardType.Attack,
-            this
-        );
+        var selectedCard = (await CardSelectCmd.FromHand(choiceContext, Owner, prefs, IsValidChoice, this))
+            .FirstOrDefault();
+        if (selectedCard == null)
+            return;
 
-        var selectedCard = selectableCards.FirstOrDefault();
-        await CardCmd.Exhaust(choiceContext, selectedCard!);
-        TemporaryTrick.Apply(selectedCard!);
+        // Sleight of Hand exhausts itself (the keyword above). The chosen card is NOT exhausted, it only gains Trick
+        // for this turn; TemporaryTrick takes it off again at the end of the turn.
+        TemporaryTrick.Apply(selectedCard);
     }
     
     protected override void OnUpgrade()

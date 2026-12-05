@@ -30,9 +30,15 @@ public class CrownControl() : SparkleCard(1,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        ArgumentNullException.ThrowIfNull(play.Target);
+        // An AllEnemies card is played without a target, so play.Target is always null here:
+        // both debuffs go on every hittable enemy explicitly.
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
-        await CommonActions.Apply<VulnerablePower>(choiceContext, play.Target, this);
+
+        var enemies = CombatState!.HittableEnemies;
+        await PowerCmd.Apply<VulnerablePower>(
+            choiceContext, enemies, DynamicVars.Vulnerable.BaseValue, Owner.Creature, this);
+        await PowerCmd.Apply<WeakPower>(
+            choiceContext, enemies, DynamicVars.Weak.BaseValue, Owner.Creature, this);
 
     }
 

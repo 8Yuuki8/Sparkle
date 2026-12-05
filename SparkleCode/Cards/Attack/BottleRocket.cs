@@ -25,12 +25,9 @@ public class BottleRocket() : SparkleCard(0,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        if (ExhaustCount > 0)
-        {
-            await PopLogic.Resolve(choiceContext, play, DynamicVars.PopCount.IntValue + ExhaustCount);
-        }
-        await PopLogic.Resolve(choiceContext, play, DynamicVars.PopCount.IntValue);
-
+        // One Pop event: the base hits, plus one more hit for each card Exhausted this combat.
+        // (It used to Pop "base + exhausted" and then "base" again as a second event.)
+        await PopLogic.Resolve(choiceContext, play, DynamicVars.PopCount.IntValue + ExhaustCount);
     }
 
     protected override void OnUpgrade()

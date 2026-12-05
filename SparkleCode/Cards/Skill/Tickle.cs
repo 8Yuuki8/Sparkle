@@ -26,18 +26,18 @@ public class Tickle() : SparkleCard(0, CardType.Skill,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        var handCards = PileType.Hand.GetPile(Owner).Cards.Count == 0;
-        if (!handCards)
+        // Exactly one card. Role cards can never be Exhausted, so they are not valid choices.
+        var prefs = new CardSelectorPrefs(SelectionScreenPrompt, 1);
+        var selectedCard = (await CardSelectCmd.FromHand(
+            choiceContext, Owner, prefs, card => !RoleCardPatches.IsRoleCard(card), this)).FirstOrDefault();
+
+        // Nothing to Exhaust, no Laugh.
+        if (selectedCard == null)
             return;
-        
-        var prefs = new CardSelectorPrefs(SelectionScreenPrompt, DynamicVars.Cards.IntValue);
-        var selectableCards = await CardSelectCmd.FromHand(choiceContext, Owner, prefs, null, this);
 
-        var selectedCard = selectableCards.FirstOrDefault();
-        await CardCmd.Exhaust(choiceContext, selectedCard!);
-
+        await CardCmd.Exhaust(choiceContext, selectedCard);
         MaskSingleton.AddLaughBonus(Owner, DynamicVars.LaughAdd.IntValue);
-        
+
     }
 
     protected override void OnUpgrade()

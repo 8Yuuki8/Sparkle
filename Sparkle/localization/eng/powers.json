@@ -2,9 +2,9 @@
   "SPARKLE-MASKED_POWER.title": "Masked",
   "SPARKLE-MASKED_POWER.description": "Your active Role determines what [gold]Masked[/gold] stacks do and when they are spent.",
   "SPARKLE-MASKED_POWER.smartDescription": "[blue]{Amount}[/blue] {Amount:plural:Masked stack|Masked stacks}. Fool's Mask: while Masked, affected Kicks and Defends gain Laugh and spend 1 stack. Spending the last stack or ending your turn while Masked removes all remaining stacks and resets [gold]Lv[/gold] (to [gold]Lv[/gold] 1 if upgraded). Hanabi: each stack adds 1 Pop hit and counts as 1 [gold]Lv[/gold] for Laugh. Gain 1 stack at turn start; remove 1 at turn end if any remain.",
-  "SPARKLE-COMP_TICKET_POWER.description": "+1 energy per stacked after playing a card.",
-  "SPARKLE-COMP_TICKET_POWER.smartDescription": "Gain [gold]{CompTicketVar}[/gold] {energyIcon()} after playing a card.",
   "SPARKLE-COMP_TICKET_POWER.title": "Comp Ticket",
+  "SPARKLE-COMP_TICKET_POWER.description": "After you play your next card, gain [blue]{Amount}[/blue] {energyPrefix:energyIcons(1)}.",
+  "SPARKLE-COMP_TICKET_POWER.smartDescription": "After you play your next card, gain [blue]{Amount}[/blue] {energyPrefix:energyIcons(1)}.",
   "SPARKLE-OPENING_NIGHT_POWER.title": "Opening Night",
   "SPARKLE-OPENING_NIGHT_POWER.description": "At the start of your turn, gain [gold]Block[/gold] equal to your [gold]Laugh[/gold].",
   "SPARKLE-OPENING_NIGHT_POWER.smartDescription": "At the start of your turn, gain [gold]Block[/gold] equal to {Amount:cond:>1?[blue]{Amount}[/blue] times |}your [gold]Laugh[/gold].",
@@ -25,5 +25,8 @@
   "SPARKLE-THICK_GREASEPAINT_POWER.smartDescription": "Every 4th Kick or Defend you play, add {Amount:plural:a copy|[blue]{}[/blue] copies} of it into your Hand without [gold]Exhaust[/gold].",
   "SPARKLE-LOUD_BANG_POWER.title": "Loud Bang",
   "SPARKLE-LOUD_BANG_POWER.description": "[gold]Pop[/gold] deals [blue]{Amount}[/blue] additional damage.",
-  "SPARKLE-LOUD_BANG_POWER.smartDescription": "[gold]Pop[/gold] deals [blue]{Amount}[/blue] additional damage."
+  "SPARKLE-LOUD_BANG_POWER.smartDescription": "[gold]Pop[/gold] deals [blue]{Amount}[/blue] additional damage.",
+  "SPARKLE-ADVANCE_PAYMENT_POWER.title": "Advance Payment",
+  "SPARKLE-ADVANCE_PAYMENT_POWER.description": "Next turn, gain [blue]{Amount}[/blue] less {energyPrefix:energyIcons(1)}.",
+  "SPARKLE-ADVANCE_PAYMENT_POWER.smartDescription": "Next turn, gain [blue]{Amount}[/blue] less {energyPrefix:energyIcons(1)}."
 }

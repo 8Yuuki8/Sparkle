@@ -1,4 +1,5 @@
 ﻿using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -28,7 +29,10 @@ public class Layaway() : SparkleCard(1, CardType.Skill,
         CardPlay play)
     {
         await CommonActions.CardBlock(this, DynamicVars.Block, play);
-        await CommonActions.Apply<EnergyNextTurnPower>(choiceContext, this, play);
+
+        // Same call Take a Bow uses: the amount comes straight from the Energy var, no BaseLib lookup involved.
+        await PowerCmd.Apply<EnergyNextTurnPower>(
+            choiceContext, Owner.Creature, DynamicVars.Energy.BaseValue, Owner.Creature, this);
 
     }
 

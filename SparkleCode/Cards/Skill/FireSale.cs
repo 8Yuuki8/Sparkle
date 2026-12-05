@@ -25,8 +25,17 @@ public class FireSale() : SparkleCard(1,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        IEnumerable<CardModel> cards = Kick.Create(Owner, DynamicVars.Cards.IntValue, CombatState!).
-            Concat<CardModel>(Defend.Create(Owner, DynamicVars.Cards.IntValue, CombatState!)).
+        await AddKicksAndDefends(PileType.Draw);
+        await AddKicksAndDefends(PileType.Discard);
+    }
+
+    // A card can only be in one pile, so every pile needs its own fresh copies. (The same instances used to be added
+    // to the Draw Pile and then moved to the Discard Pile, which left 6 cards instead of 12.)
+    private async Task AddKicksAndDefends(PileType pile)
+    {
+        var amount = DynamicVars.Cards.IntValue;
+        var cards = Kick.Create(Owner, amount, CombatState!).
+            Concat<CardModel>(Defend.Create(Owner, amount, CombatState!)).
             ToList();
 
         if (IsUpgraded)
@@ -36,9 +45,8 @@ public class FireSale() : SparkleCard(1,
                 CardCmd.Upgrade(card);
             }
         }
-        CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardsToCombat(cards, PileType.Draw, Owner));
-        CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardsToCombat(cards, PileType.Discard, Owner));
 
+        CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardsToCombat(cards, pile, Owner));
     }
 /// <summary>
 /// upgrade under playtesting could be changed to costing 0 instead

@@ -81,7 +81,7 @@
   "SPARKLE-CROWN_CONTROL.title": "Crown Control",
   "SPARKLE-HOLD_THE_POSE.description": "Gain {Block:diff()} [gold]Block[/gold].\nIf [gold]Masked[/gold], gain 1 [gold]Masked[/gold].",
   "SPARKLE-HOLD_THE_POSE.title": "Hold The Pose",
-  "SPARKLE-ENCORE.description": "Id [gold]Masked[/gold].\nGain {MaskedAdd:diff()} [gold]Masked[/gold].",
+  "SPARKLE-ENCORE.description": "Only playable while [gold]Masked[/gold].\nGain {MaskedAdd:diff()} [gold]Masked[/gold].",
   "SPARKLE-ENCORE.title": "Encore",
   "SPARKLE-COMP_TICKET.description": "Your next card generates {Energy:energyIcons()}.",
   "SPARKLE-COMP_TICKET.title": "Comp Ticket",
@@ -102,7 +102,7 @@
   "SPARKLE-FIRE_SALE.description": "Add {Cards:diff()} [pink]{IfUpgraded:show:Kick+|Kick}[/pink] and [pink]{IfUpgraded:show:Defend+|Defend}[/pink] in each of your [gold]Draw[/gold] and [gold]Discard Piles[/gold].",
   "SPARKLE-FIRE_SALE.title": "Fire Sale",
   "SPARKLE-ADVANCE_PAYMENT.description": "Gain {Energy:energyIcons()}.\nNext turn, gain {energyPrefix:energyIcons(1)} less.",
-  "SPARKLE-ADVANCE_PAYMENT.title": "AdvancePayment",
+  "SPARKLE-ADVANCE_PAYMENT.title": "Advance Payment",
   "SPARKLE-MUTUAL_EMBARRASSMENT.description": "Apply {WeakPower:diff()} to ALL Entities.",
   "SPARKLE-MUTUAL_EMBARRASSMENT.title": "Mutual Embarrassment",
   "SPARKLE-SLEIGHT_OF_HAND.description": "Choose an [gold]Attack[/gold] card in your hand.\nAdd [gold]Trick[/gold] to it this turn.",
@@ -128,6 +128,11 @@
   "SPARKLE-THICK_GREASEPAINT.description": "Every 4th Kick or Defend you play, add a copy of it into your Hand without [gold]Exhaust[/gold].",
   "SPARKLE-THICK_GREASEPAINT.title": "Thick Greasepaint",
   "SPARKLE-LOUD_BANG.description": "[gold]Pop[/gold] deals {LoudBangPower:diff()} additional damage.",
-  "SPARKLE-LOUD_BANG.title": "Loud Bang"
+  "SPARKLE-LOUD_BANG.title": "Loud Bang",
+  "SPARKLE-BACKSTAGE_PASS.selectionScreenPrompt": "Choose a card to put into your [gold]Hand[/gold].",
+  "SPARKLE-PROP_CLOSET.selectionScreenPrompt": "Choose a 0-cost card to put into your [gold]Hand[/gold].",
+  "SPARKLE-UNDERSTUDY.selectionScreenPrompt": "Choose up to {Cards} {Cards:plural:card|cards} to put into your [gold]Hand[/gold].",
+  "SPARKLE-SLEIGHT_OF_HAND.selectionScreenPrompt": "Choose an [gold]Attack[/gold] to give [gold]Trick[/gold] this turn.",
+  "SPARKLE-TICKLE.selectionScreenPrompt": "Choose a card to [gold]Exhaust[/gold]."
   
 }

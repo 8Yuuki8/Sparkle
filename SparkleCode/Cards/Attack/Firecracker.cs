@@ -23,8 +23,10 @@ public class Firecracker() : SparkleCard(1,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        ArgumentNullException.ThrowIfNull(play.Target);
-        await PopLogic.Resolve(choiceContext, play);
+        // A RandomEnemy card is played without a target, so play.Target is null (PopLogic rolls its own targets).
+        // The hit count must be passed in: Resolve(choiceContext, play) alone always pops once, which made the
+        // upgrade (PopCount +1) do nothing.
+        await PopLogic.Resolve(choiceContext, play, DynamicVars.PopCount.IntValue);
     }
     
     protected override void OnUpgrade()

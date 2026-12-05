@@ -25,11 +25,19 @@ public class Understudy() : SparkleCard(1,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        CardSelectorPrefs prefs = new CardSelectorPrefs(SelectionScreenPrompt, DynamicVars.Cards.IntValue);
-        var card = (await CardSelectCmd.FromCombatPile(choiceContext, PileType.Exhaust.GetPile(Owner), Owner, prefs)).FirstOrDefault();
-        if (card == null)
+        // "Up to N": the upgrade asks for two cards, and every chosen card is moved (it used to move only the first).
+        var exhaust = PileType.Exhaust.GetPile(Owner);
+        var room = CardPile.MaxCardsInHand - PileType.Hand.GetPile(Owner).Cards.Count;
+        var maxCount = Math.Min(DynamicVars.Cards.IntValue, Math.Min(room, exhaust.Cards.Count));
+        if (maxCount <= 0)
             return;
-        await CardPileCmd.Add(card, PileType.Hand);
+
+        CardSelectorPrefs prefs = new CardSelectorPrefs(SelectionScreenPrompt, 0, maxCount);
+        var cards = (await CardSelectCmd.FromCombatPile(choiceContext, exhaust, Owner, prefs)).ToList();
+        if (cards.Count == 0)
+            return;
+
+        await CardPileCmd.Add(cards, PileType.Hand);
         
     }
 

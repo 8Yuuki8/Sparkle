@@ -25,7 +25,9 @@ public class Encore() : SparkleCard(0, CardType.Skill,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await MaskedPower.AddStacks(choiceContext, play.Target!, DynamicVars.MaskedAdd.IntValue);
+        // TargetType.None: play.Target is null, so the stacks go on the owner explicitly.
+        await MaskedPower.AddStacks(
+            choiceContext, Owner.Creature, DynamicVars.MaskedAdd.IntValue, Owner.Creature, this);
 
     }
 

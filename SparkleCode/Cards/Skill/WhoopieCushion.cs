@@ -1,4 +1,5 @@
 ﻿using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -27,9 +28,11 @@ public class WhoopieCushion() : SparkleCard(0,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        ArgumentNullException.ThrowIfNull(play.Target);
+        // An AllEnemies card is played without a target, so play.Target is always null here:
+        // Weak goes on every hittable enemy explicitly.
         await CommonActions.CardBlock(this, DynamicVars.Block, play);
-        await CommonActions.Apply<WeakPower>(choiceContext, this, play);
+        await PowerCmd.Apply<WeakPower>(
+            choiceContext, CombatState!.HittableEnemies, DynamicVars.Weak.BaseValue, Owner.Creature, this);
 
     }
 
